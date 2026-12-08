@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jair Duran Lazaro | Desarrollador</title>
+<meta name="description" content="Portafolio de Jair Duran Lazaro, desarrollador full stack junior en Arequipa: React, Node.js, Python e IA.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sillar: #E8EAE7;      /* piedra volcánica de Arequipa */
+    --paper: #F6F7F5;
+    --basalt: #1E2327;      /* texto principal */
+    --ash: #5B646B;         /* texto secundario */
+    --route: #0B7A6E;       /* señal GPS */
+    --line: #C9CEC9;
+    --pin: #E2A33A;         /* posición actual */
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --sillar: #1A1F22; --paper: #22282C; --basalt: #E7EAE8; --ash: #9AA4A9;
+      --route: #3FBFAE; --line: #364046; --pin: #F0B755;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--sillar); color: var(--basalt);
+    font-family: "Schibsted Grotesk", system-ui, sans-serif; font-size: 17px; line-height: 1.55;
+  }
+  a { color: inherit; }
+  a:focus-visible, button:focus-visible { outline: 3px solid var(--route); outline-offset: 3px; border-radius: 4px; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Hero ---------- */
+  header.hero { padding: 72px 0 40px; }
+  .hero-grid { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 {
+    font-size: clamp(44px, 7vw, 84px); line-height: .95; font-weight: 800;
+    letter-spacing: -0.035em; margin: 0 0 20px;
+  }
+  .hero p.lead { font-size: 20px; color: var(--ash); max-width: 30em; margin: 0 0 28px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 12px 20px; border-radius: 999px; text-decoration: none;
+    font-weight: 600; border: 2px solid var(--basalt);
+  }
+  .btn.primary { background: var(--basalt); color: var(--sillar); }
+  .btn:hover { border-color: var(--route); }
+  .btn.primary:hover { background: var(--route); }
+
+  /* Ruta de carrera */
+  .route { width: 100%; height: auto; display: block; }
+  .route .track { fill: none; stroke: var(--line); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; }
+  .route .path { fill: none; stroke: var(--route); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round;
+                 stroke-dasharray: 1200; stroke-dashoffset: 1200; animation: draw 2.4s ease-out .3s forwards; }
+  .route .stop { fill: var(--paper); stroke: var(--route); stroke-width: 3; }
+  .route .now { fill: var(--pin); }
+  .route .pulse { fill: none; stroke: var(--pin); stroke-width: 2; transform-origin: center; transform-box: fill-box;
+                  animation: pulse 2s ease-out 2.7s infinite; opacity: 0; }
+  .route text { font-family: inherit; fill: var(--basalt); font-size: 15px; font-weight: 600; }
+  .route text.sub { fill: var(--ash); font-size: 13px; font-weight: 400; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes pulse { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(2.6); } }
+  @media (prefers-reduced-motion: reduce) {
+    .route .path { animation: none; stroke-dashoffset: 0; }
+    .route .pulse { animation: none; }
+  }
+
+  /* ---------- Secciones ---------- */
+  section { padding: 56px 0; }
+  h2 { font-size: 34px; letter-spacing: -0.02em; margin: 0 0 28px; font-weight: 800; }
+
+  /* Proyecto principal */
+  .feature {
+    background: var(--paper); border-radius: 22px; padding: 36px;
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 36px; margin-bottom: 28px;
+  }
+  .feature h3 { font-size: 28px; line-height: 1.15; margin: 0 0 12px; letter-spacing: -0.015em; }
+  .feature p { margin: 0 0 14px; color: var(--ash); }
+  .facts { list-style: none; margin: 0; padding: 0; border-left: 3px solid var(--route); }
+  .facts li { padding: 8px 0 8px 18px; }
+  .facts b { display: block; font-size: 22px; }
+  .facts li > span { color: var(--ash); font-size: 15px; }
+  .stack { margin-top: 14px; font-size: 15px; color: var(--basalt); }
+
+  /* Lista de proyectos */
+  .projects { list-style: none; margin: 0; padding: 0; }
+  .projects li {
+    display: grid; grid-template-columns: 1fr 1.4fr auto; gap: 24px; align-items: baseline;
+    padding: 20px 0; border-top: 1px solid var(--line);
+  }
+  .projects li:last-child { border-bottom: 1px solid var(--line); }
+  .projects h3 { margin: 0; font-size: 19px; }
+  .projects .tech { display: block; color: var(--ash); font-size: 14px; margin-top: 2px; }
+  .projects p { margin: 0; color: var(--ash); }
+  .projects a { font-weight: 600; text-decoration-color: var(--route); text-underline-offset: 4px; white-space: nowrap; }
+
+  /* Habilidades */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px 40px; }
+  .skills h3 { font-size: 17px; margin: 0 0 6px; color: var(--route); }
+  .skills p { margin: 0; }
+
+  /* Experiencia */
+  .jobs { list-style: none; margin: 0; padding: 0; }
+  .jobs li { display: grid; grid-template-columns: 210px 1fr; gap: 24px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .jobs .when { color: var(--ash); font-size: 15px; }
+  .jobs h3 { margin: 0; font-size: 18px; }
+  .jobs p { margin: 4px 0 0; color: var(--ash); }
+
+  footer { padding: 56px 0 72px; }
+  .contact { background: var(--basalt); color: var(--sillar); border-radius: 22px; padding: 40px; }
+  .contact h2 { color: var(--sillar); margin-bottom: 10px; }
+  .contact p { margin: 0 0 22px; opacity: .85; max-width: 34em; }
+  .contact .btn { border-color: var(--sillar); }
+  .contact .btn.primary { background: var(--sillar); color: var(--basalt); }
+  .contact .btn:hover { border-color: var(--pin); }
+  .small { margin-top: 28px; font-size: 14px; color: var(--ash); }
+
+  @media (max-width: 860px) {
+    .hero-grid, .feature { grid-template-columns: 1fr; }
+    .projects li { grid-template-columns: 1fr; gap: 6px; }
+    .skills { grid-template-columns: 1fr 1fr; }
+    .jobs li { grid-template-columns: 1fr; gap: 2px; }
+  }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .wrap { padding: 0 16px; }
+    header.hero { padding-top: 44px; }
+    .skills { grid-template-columns: 1fr; }
+    .feature, .contact { padding: 24px; }
+  }
+
+  /* ---------- Animaciones ---------- */
+  .progress { position: fixed; top: 0; left: 0; height: 4px; width: 100%; background: var(--route);
+              transform-origin: 0 50%; transform: scaleX(0); z-index: 10; }
+  .hero h1 .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .06em; }
+  .hero h1 .w > span { display: inline-block; transform: translateY(110%); animation: rise .9s cubic-bezier(.2,.8,.2,1) forwards; }
+  .hero h1 .w:nth-child(2) > span { animation-delay: .12s; }
+  .hero h1 .w:nth-child(3) > span { animation-delay: .24s; }
+  .hero .lead, .hero .actions { opacity: 0; animation: fadeUp .8s ease-out forwards; }
+  .hero .lead { animation-delay: .45s; }
+  .hero .actions { animation-delay: .65s; }
+  @keyframes rise { to { transform: translateY(0); } }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+
+  .route .stop, .route .now { transform-box: fill-box; transform-origin: center; transform: scale(0);
+                              animation: pop .45s cubic-bezier(.3,1.6,.5,1) forwards; }
+  .route .lbl { opacity: 0; animation: fadeUp .6s ease-out forwards; }
+  .route .s1, .route .l1 { animation-delay: .4s; }
+  .route .s2, .route .l2 { animation-delay: 1.1s; }
+  .route .s3, .route .l3 { animation-delay: 1.8s; }
+  .route .now, .route .l4 { animation-delay: 2.6s; }
+  @keyframes pop { to { transform: scale(1); } }
+
+  .btn { transition: transform .2s ease, box-shadow .2s ease, background .2s, border-color .2s; }
+  .btn:hover { transform: translateY(-3px); box-shadow: 0 8px 18px -10px var(--route); }
+
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.8,.2,1); transition-delay: var(--d, 0s); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  .projects li { position: relative; transition: padding-left .3s ease; }
+  .projects li::before { content: ""; position: absolute; left: 0; top: -1px; height: 2px; width: 0; background: var(--route); transition: width .5s ease; }
+  .projects li:hover { padding-left: 12px; }
+  .projects li:hover::before { width: 100%; }
+  .projects li:hover h3 { color: var(--route); }
+
+  .feature { transition: transform .4s ease, box-shadow .4s ease; }
+  .feature:hover { transform: translateY(-4px); box-shadow: 0 24px 40px -28px rgba(11,122,110,.55); }
+  .facts li { transition: transform .3s ease; }
+  .facts li:hover { transform: translateX(6px); }
+
+  .skills > div { border-top: 2px solid var(--line); padding-top: 12px; position: relative; }
+  .skills > div::before { content: ""; position: absolute; top: -2px; left: 0; height: 2px; width: 0; background: var(--route); transition: width 1s ease .2s; }
+  .skills.in > div::before { width: 100%; }
+
+  .contact { position: relative; overflow: hidden; }
+  .contact > * { position: relative; }
+  .contact svg.moving { position: absolute; right: -20px; bottom: -10px; width: 60%; height: 100%; opacity: .35; pointer-events: none; }
+  .contact svg.moving path { fill: none; stroke: var(--pin); stroke-width: 3; stroke-dasharray: 14 12; animation: march 1.6s linear infinite; }
+  @keyframes march { to { stroke-dashoffset: -52; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"></div>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1><span class="w"><span>Jair</span></span> <span class="w"><span>Duran</span></span> <span class="w"><span>Lazaro</span></span></h1>
+      <p class="lead">Desarrollador full stack junior en Arequipa. Construyo aplicaciones web con React, Node.js y Python, integro modelos de IA y automatizo procesos que antes se hacían a mano.</p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/dmcnero123">Ver mi GitHub</a>
+        <a class="btn" href="CV_Jair_Duran_Lazaro.pdf" download>Descargar CV</a>
+        <a class="btn" href="mailto:dmc_nero_123@hotmail.com">Escribirme</a>
+      </div>
+    </div>
+
+    <!-- Mi recorrido, dibujado como una ruta GPS -->
+    <svg class="route" viewBox="0 0 480 400" role="img" aria-labelledby="routeTitle">
+      <title id="routeTitle">Mi recorrido: digitador en 2022, soporte técnico en 2025, bachiller y monitor GPS en 2026, y ahora buscando mi primer rol como desarrollador.</title>
+      <path class="track" d="M40 350 C 120 350, 120 270, 200 270 S 300 200, 260 150 S 330 60, 430 60"/>
+      <path class="path"  d="M40 350 C 120 350, 120 270, 200 270 S 300 200, 260 150 S 330 60, 430 60"/>
+      <circle class="stop s1" cx="40" cy="350" r="9"/>
+      <g class="lbl l1"><text x="62" y="380">2022</text><text class="sub" x="104" y="380">Digitación de datos</text></g>
+      <circle class="stop s2" cx="200" cy="270" r="9"/>
+      <g class="lbl l2"><text x="128" y="306">2025</text><text class="sub" x="170" y="306">Soporte técnico</text></g>
+      <circle class="stop s3" cx="260" cy="150" r="9"/>
+      <g class="lbl l3"><text x="282" y="155">2026</text><text class="sub" x="282" y="174">Bachiller USMP</text>
+      <text class="sub" x="282" y="192">Monitor GPS y automatización</text></g>
+      <circle class="pulse" cx="430" cy="60" r="12"/>
+      <circle class="now" cx="430" cy="60" r="12"/>
+      <g class="lbl l4"><text x="452" y="104" text-anchor="end">Ahora</text><text class="sub" x="452" y="122" text-anchor="end">Rol de desarrollador</text></g>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section id="proyectos">
+    <div class="wrap">
+      <h2 class="reveal">Proyectos</h2>
+
+      <article class="feature reveal">
+        <div>
+          <h3>Sistema IoT con IA para el cuidado de bonsáis</h3>
+          <p>Mi tesis. Una plataforma que riega cada bonsái de forma automática, mide temperatura y humedad, avisa cuando detecta movimiento y diagnostica enfermedades a partir de una foto.</p>
+          <p>Entrené una red neuronal convolucional con Transfer Learning y la publiqué como API con FastAPI, consumida desde una app en React. Se validó en un vivero de Arequipa.</p>
+          <p class="stack">React · FastAPI · Supabase · InfluxDB · Grafana · Node-RED · ESP32</p>
+        </div>
+        <ul class="facts">
+          <li><b><span class="count" data-to="6">0</span> estados</b><span>que reconoce el modelo: 5 enfermedades y planta sana</span></li>
+          <li><b><span class="count" data-to="4">0</span> módulos</b><span>riego, clima, vigilancia y visión artificial en una sola app</span></li>
+          <li><b>Vivero real</b><span>probado con datos antes y después del sistema</span></li>
+        </ul>
+      </article>
+
+      <ul class="projects">
+        <li class="reveal" style="--d:0.00s">
+          <div><h3>Reporte de excesos de velocidad</h3><span class="tech">JavaScript · ETL · GitHub Pages</span></div>
+          <p>Une y limpia las exportaciones en Excel de dos plataformas GPS y genera el reporte mensual que antes se armaba a mano.</p>
+          <a href="https://github.com/dmcnero123/reporte-excesos-web">Ver código</a>
+        </li>
+        <li class="reveal" style="--d:0.08s">
+          <div><h3>Sistema de ventas para autorepuestos</h3><span class="tech">React · Node.js · Express · MySQL</span></div>
+          <p>Aplicación web para una tienda real, instalada en la PC del cliente, con control de stock. Desarrollada con asistentes de IA.</p>
+          <a href="https://github.com/dmcnero123">Ver GitHub</a>
+        </li>
+        <li class="reveal" style="--d:0.16s">
+          <div><h3>Na Vishe, monitoreo de colmenas</h3><span class="tech">Node.js · AWS Lambda · MySQL · Jest</span></div>
+          <p>Backend serverless con 14 funciones Lambda, pruebas en Jest y una alerta cuando una colmena se mueve de su ubicación GPS.</p>
+          <a href="https://github.com/dmcnero123">Ver GitHub</a>
+        </li>
+        <li class="reveal" style="--d:0.24s">
+          <div><h3>NebulaCars, tienda web de autos</h3><span class="tech">ASP.NET Core MVC · PostgreSQL · ML.NET</span></div>
+          <p>Catálogo, carrito, pedidos y una API REST documentada con Swagger. Un modelo de ML.NET clasifica los mensajes de los clientes.</p>
+          <a href="https://github.com/dmcnero123">Ver GitHub</a>
+        </li>
+        <li class="reveal" style="--d:0.32s">
+          <div><h3>Lector de placas vehiculares</h3><span class="tech">Python · Flask · OpenCV · EasyOCR</span></div>
+          <p>Microservicios que reconocen placas en imágenes y guardan cada lectura en SQL Server.</p>
+          <a href="https://github.com/dmcnero123">Ver GitHub</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="habilidades">
+    <div class="wrap">
+      <h2 class="reveal">Con qué trabajo</h2>
+      <div class="skills reveal">
+        <div><h3>Web</h3><p>React, JavaScript, HTML, CSS, Node.js con Express, APIs REST</p></div>
+        <div><h3>Python e IA</h3><p>FastAPI, Flask, redes neuronales (CNN), ML.NET, OpenCV</p></div>
+        <div><h3>Bases de datos</h3><p>MySQL, PostgreSQL, SQL Server, Supabase, InfluxDB</p></div>
+        <div><h3>Automatización</h3><p>Procesos ETL, Google Apps Script, Node-RED, desarrollo con asistentes de IA</p></div>
+        <div><h3>Herramientas</h3><p>Git y GitHub, Docker, AWS Lambda, Jest, Swagger</p></div>
+        <div><h3>También</h3><p>C# con ASP.NET MVC, Java con Spring Boot, inglés intermedio</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experiencia">
+    <div class="wrap">
+      <h2 class="reveal">Experiencia</h2>
+      <ul class="jobs">
+        <li class="reveal" style="--d:0.00s"><span class="when">Jul – Nov 2026</span><div><h3>Monitor de GPS, Transportes Jirena</h3><p>Automaticé el reporte mensual de excesos de velocidad y creé una página de indicadores internos con Google Apps Script.</p></div></li>
+        <li class="reveal" style="--d:0.08s"><span class="when">Feb – Oct 2025</span><div><h3>Practicante de soporte técnico, Multiservicios Durán</h3><p>Soporte a usuarios, mantenimiento de equipos y configuración de red local.</p></div></li>
+        <li class="reveal" style="--d:0.16s"><span class="when">Dic 2024 – Jul 2026</span><div><h3>Digitador, COPEMANE</h3><p>Digitación y validación de documentos, y reportes en Excel.</p></div></li>
+        <li class="reveal" style="--d:0.24s"><span class="when">Agosto 2026</span><div><h3>Bachiller en Ingeniería de Computación y Sistemas</h3><p>Universidad de San Martín de Porres, Filial Sur.</p></div></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="contact reveal">
+      <svg class="moving" viewBox="0 0 400 200" aria-hidden="true"><path d="M0 180 C 80 180, 90 110, 170 110 S 260 40, 400 30"/></svg>
+      <h2>Conversemos</h2>
+      <p>Busco mi primer rol como desarrollador en un equipo donde pueda aprender rápido y construir cosas que la gente use.</p>
+      <div class="actions">
+        <a class="btn primary" href="mailto:dmc_nero_123@hotmail.com">dmc_nero_123@hotmail.com</a>
+        <a class="btn" href="https://github.com/dmcnero123">github.com/dmcnero123</a>
+      </div>
+    </div>
+    <p class="small">Arequipa, Perú</p>
+  </div>
+</footer>
+
+
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var bar = document.querySelector('.progress');
+  function onScroll() {
+    var h = document.documentElement;
+    var p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+    bar.style.transform = 'scaleX(' + p + ')';
+  }
+  window.addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  function countUp(el) {
+    var to = +el.dataset.to;
+    if (reduce) { el.textContent = to; return; }
+    var t0 = null;
+    function step(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / 900);
+      el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3)));
+      if (k < 1) requestAnimationFrame(step);
+    }
+    requestAnimationFrame(step);
+  }
+
+  var els = document.querySelectorAll('.reveal');
+  if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in');
+      en.target.querySelectorAll('.count').forEach(countUp);
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0.15 });
+  els.forEach(function (e) { io.observe(e); });
+})();
+</script>
+</body>
+</html>
